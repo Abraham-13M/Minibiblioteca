@@ -1,196 +1,172 @@
-Minibiblioteca - Laravel (Fase 1)
+# Minibiblioteca - Laravel (Fase 1)
 
-Descripción del proyecto
+## Descripción
 
-En esta práctica he creado una pequeña aplicación web con Laravel para gestionar los autores y libros de una biblioteca.
+En esta práctica he desarrollado una aplicación web con Laravel para gestionar los autores y libros de una pequeña biblioteca.
 
-La idea es bastante sencilla. Un administrador puede iniciar sesión, acceder a su panel y añadir nuevos autores y libros. También puede consultar los registros que ya tiene guardados.
+La aplicación cuenta con un administrador que puede iniciar sesión, acceder a su panel y registrar nuevos autores y libros. También puede consultar los datos que ya están guardados en la base de datos.
 
-Para desarrollar la aplicación he utilizado Laravel, MySQL y Bootstrap. Además, he trabajado directamente en mi servidor EC2 de AWS, donde tengo instalado Ubuntu con Apache.
+He utilizado Laravel, MySQL y Bootstrap. Además, he trabajado directamente en mi servidor EC2 de AWS, donde tengo instalado Ubuntu y Apache.
 
-Tecnologías que he utilizado
+## Tecnologías utilizadas
 
-Laravel y PHP: para desarrollar la aplicación y trabajar con los controladores, modelos y rutas.
+- **Laravel y PHP:** desarrollo de la aplicación.
+- **MySQL:** almacenamiento de autores, libros y usuarios.
+- **Bootstrap:** diseño de los formularios y las tablas.
+- **Blade:** creación de las vistas.
+- **Composer:** instalación de dependencias.
+- **NPM y Vite:** compilación de CSS y JavaScript.
+- **AWS EC2:** alojamiento de la aplicación.
+- **Git y GitHub:** control de versiones y entrega.
 
-MySQL: para guardar los datos de autores, libros y usuarios.
+## Funcionalidades
 
-Bootstrap: para organizar los formularios, las tablas y el menú.
+He preparado las siguientes funcionalidades:
 
-Blade: para crear las vistas de Laravel.
+- Inicio y cierre de sesión del administrador.
+- Panel con el número de autores y libros registrados.
+- Listado de autores y formulario para añadirlos.
+- Listado de libros y formulario para registrarlos.
+- Relación entre autores y libros.
+- Validación de los datos de los formularios.
+- Mensajes de éxito y error.
+- Protección de las rutas mediante los middleware `auth` y `admin`.
 
-Composer: para instalar las dependencias del proyecto.
+En los formularios he añadido comprobaciones para evitar datos incorrectos. Por ejemplo, no permito repetir un autor con el mismo nombre y apellidos, y el ISBN debe tener 10 o 13 dígitos.
 
-NPM y Vite: para compilar los archivos CSS y JavaScript.
+## Instalación del proyecto
 
-AWS EC2: para alojar la aplicación.
+Para instalar la aplicación en otro equipo o servidor hay que seguir estos pasos.
 
-Git y GitHub: para guardar el código y entregar la práctica.
-
-Funcionalidades que he desarrollado
-
-He creado un sistema de inicio de sesión para el administrador. Una vez dentro, puede acceder a un panel donde muestro el número de autores y libros registrados.
-
-También he preparado dos apartados principales.
-
-Autores
-
-En este apartado puedo consultar los autores y añadir otros nuevos mediante un formulario. Guardo su nombre, apellidos, nacionalidad y fecha de nacimiento.
-
-He añadido validaciones para evitar datos incorrectos y que no se repita un autor con el mismo nombre y apellidos.
-
-Libros
-
-Aquí puedo registrar libros y consultar los que ya tengo guardados. Cada libro tiene un autor asociado, que selecciono desde un desplegable.
-
-También compruebo los datos antes de guardarlos. Por ejemplo, el ISBN tiene que contener 10 o 13 dígitos y el año de publicación no puede ser posterior al actual.
-
-Por último, he utilizado un middleware para controlar el acceso a la administración. Así, solamente un usuario con el rol admin puede entrar en esa zona.
-
-Cómo instalar el proyecto
-
-Para instalar la aplicación en otro equipo o servidor sigo estos pasos.
-
-1. Clonar el repositorio
+### 1. Clonar el repositorio
 
 Primero descargo el proyecto desde GitHub:
 
+```bash
 git clone https://github.com/Abraham-13M/Minibiblioteca.git
 cd Minibiblioteca
+```
 
-2. Instalar las dependencias
+### 2. Instalar las dependencias
 
-Instalo las dependencias de Laravel utilizando Composer:
+Instalo las dependencias de Laravel con Composer:
 
+```bash
 composer install
+```
 
-3. Preparar el archivo .env
+### 3. Configurar el entorno
 
-Copio el archivo de ejemplo y genero la clave de Laravel:
+Creo el archivo `.env` a partir del ejemplo y genero la clave de Laravel:
 
+```bash
 cp .env.example .env
 php artisan key:generate
+```
 
-Después creo la base de datos biblioteca en MySQL y preparo un usuario con permisos sobre ella.
+Después creo la base de datos `biblioteca` en MySQL y un usuario con permisos sobre ella.
 
-En el archivo .env configuro la conexión:
+Configuro la conexión en el archivo `.env`:
 
+```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=biblioteca
 DB_USERNAME=biblioteca_user
-DB_PASSWORD=TU_CONTRASENA_MYSQL
+DB_PASSWORD=TU_CONTRASENA
 
 APP_LOCALE=es
 APP_FALLBACK_LOCALE=es
+```
 
-4. Configurar el administrador
+### 4. Configurar el administrador
 
-Para crear el administrador utilizo AdminUserSeeder. Este archivo obtiene los datos desde las siguientes variables del .env:
+Para crear el administrador utilizo `AdminUserSeeder`, que obtiene sus datos del archivo `.env`.
 
+```env
 ADMIN_NAME="Administrador"
 ADMIN_EMAIL="admin@biblioteca.test"
 ADMIN_PASSWORD="TU_CONTRASENA_SEGURA"
+```
 
-La contraseña se configura de forma privada y no la incluyo en GitHub.
+La contraseña real no la incluyo en GitHub.
 
-5. Crear las tablas
+### 5. Ejecutar las migraciones
 
-Cuando ya tengo configurada la base de datos, ejecuto las migraciones y el seeder:
+Creo las tablas y ejecuto el seeder:
 
+```bash
 php artisan migrate --seed
+```
 
-Con esto preparo las tablas y creo el administrador de la aplicación.
-
-6. Preparar Bootstrap
+### 6. Preparar Bootstrap
 
 Instalo las dependencias de NPM y compilo los recursos:
 
+```bash
 npm install
 npm run build
+```
 
-7. Ejecutar la aplicación
+### 7. Ejecutar la aplicación
 
-Para probar el proyecto en un entorno de desarrollo utilizo:
+Para iniciar la aplicación en desarrollo utilizo:
 
+```bash
 php artisan serve
+```
 
-Normalmente puedo acceder desde http://127.0.0.1:8000.
+Normalmente puedo acceder desde `http://127.0.0.1:8000`.
 
-Administrador de pruebas
+## Administrador de pruebas
 
-Para comprobar el funcionamiento utilizo una cuenta de administrador.
+| Dato | Valor |
+|---|---|
+| Nombre | Administrador |
+| Correo de referencia | admin@biblioteca.test |
+| Contraseña | Configurada en `.env` |
 
-Usuario: Administrador
+No comparto la contraseña real por seguridad.
 
-Correo de referencia: admin@biblioteca.test
+## Rutas principales
 
-Contraseña: la configuro mediante ADMIN_PASSWORD en .env.
+| Ruta | Función |
+|---|---|
+| `/` | Página principal |
+| `/login` | Inicio de sesión |
+| `/admin` | Panel de administración |
+| `/autor` | Listado de autores |
+| `/autor/create` | Registrar autor |
+| `/libro` | Listado de libros |
+| `/libro/create` | Registrar libro |
 
-No comparto la contraseña real dentro del repositorio.
+Las rutas de administración están protegidas para que solamente pueda acceder un usuario con el rol `admin`.
 
-Rutas principales
-
-Estas son algunas de las rutas que he utilizado:
-
-Ruta
-
-Función
-
-/
-
-Página principal
-
-/login
-
-Inicio de sesión
-
-/admin
-
-Panel del administrador
-
-/autor
-
-Listado de autores
-
-/autor/create
-
-Formulario para añadir autores
-
-/libro
-
-Listado de libros
-
-/libro/create
-
-Formulario para añadir libros
-
-He protegido las rutas de administración con los middleware auth y admin.
-
-Pruebas que he realizado
+## Pruebas realizadas
 
 He comprobado que puedo iniciar sesión como administrador y acceder al panel.
 
-Después he probado el formulario de autores y he conseguido guardar un autor correctamente. También he registrado un libro y he comprobado que puedo relacionarlo con el autor correspondiente.
+También he probado el registro de autores y libros. Al principio encontré algunos errores en las migraciones y en la estructura de la base de datos, pero los fui corrigiendo hasta conseguir que los datos se guardaran correctamente.
 
-Durante el desarrollo me encontré con algunos errores en las migraciones y en la estructura de la base de datos. Fui corrigiéndolos hasta conseguir que los registros se guardaran correctamente.
+Por último, he comprobado que los autores y libros registrados aparecen en sus respectivos listados.
 
-Aplicación en AWS
+## Aplicación en AWS
 
-He desplegado la aplicación en mi instancia EC2, donde utilizo Apache y MySQL.
+He desplegado la aplicación en mi instancia EC2 utilizando Apache y MySQL.
 
-Se puede acceder desde esta dirección:
+**Enlace de la aplicación:**
 
 https://abraham13host.hopto.org/laraveles/biblioteca/public
 
-Qué queda para próximas fases
+## Próximas fases
 
-En esta primera fase me he centrado en el inicio de sesión y en el registro y consulta de autores y libros.
+De momento, la aplicación permite registrar y consultar autores y libros.
 
-Todavía no he añadido opciones para editar, eliminar, buscar o filtrar registros. Tampoco he desarrollado un catálogo público ni una API, ya que esas funcionalidades corresponden a fases posteriores.
+Todavía no he añadido las opciones de editar, eliminar, buscar o filtrar registros. Tampoco he desarrollado un catálogo público ni una API, porque esas funcionalidades corresponden a las siguientes fases de la práctica.
 
-Seguridad
+## Seguridad
 
-Para evitar publicar información privada, no incluyo el archivo .env ni las contraseñas reales en GitHub.
+Para evitar publicar información privada, no incluyo el archivo `.env` ni las contraseñas reales en GitHub.
 
-También excluyo las carpetas vendor y node_modules, porque sus dependencias se pueden instalar utilizando Composer y NPM.
+También excluyo las carpetas `vendor` y `node_modules`, ya que puedo instalar sus dependencias utilizando Composer y NPM.
